@@ -1,0 +1,18 @@
+/* Undo Tailwind preflight inside the marketing wrapper so the designer CSS
+   sees browser defaults, as it did in the handoff. */
+:where(.qd-site) :is(h1, h2, h3, h4, h5, h6, p, dl, dd, figure, blockquote, ul, ol, li, hr, a, b, strong, small, button, input, select, textarea, fieldset, legend, summary, address, time) {
+  all: revert;
+}
+:where(.qd-site) :is(img, svg, video, canvas) {
+  display: revert;
+  vertical-align: revert;
+  max-width: revert;
+  height: revert;
+}
+:where(.qd-site) *, :where(.qd-site) ::before, :where(.qd-site) ::after {
+  border-style: revert;
+  border-width: revert;
+  border-color: revert;
+}
+:where(.qd-site) dialog { padding: revert; color: revert; background: revert; }
+:where(.qd-site) { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; tab-size: 8; }
