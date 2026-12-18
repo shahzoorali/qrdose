@@ -45,7 +45,7 @@ export function SiteNav() {
     <header className="site-nav">
       <Link href="/" aria-label="QRDose home">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/site/q-form-open-light.svg" alt="QRDose" />
+        <img src="/brand/qrdose-white.svg" alt="QRDose" />
       </Link>
       <nav className="desktop-links" aria-label="Quick links">
         <Link href="/#story-title">How it works</Link>
@@ -78,7 +78,7 @@ export function SiteNav() {
         <div className="drawer-bar">
           <Link href="/" aria-label="QRDose home" onClick={closeMenu}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/site/q-form-open-light.svg" alt="" />
+            <img src="/brand/qrdose-white.svg" alt="" />
           </Link>
           <div className="drawer-actions">
             <Link href="/dashboard" aria-label="My profile" title="My profile" onClick={closeMenu}>

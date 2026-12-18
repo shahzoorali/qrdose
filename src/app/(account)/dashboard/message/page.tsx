@@ -7,7 +7,7 @@ export default async function MessagePage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:text-left">
-        <LogoMark className="h-20 w-auto sm:h-24" priority />
+        <LogoMark className="h-12 w-auto sm:h-14" priority />
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Notification message

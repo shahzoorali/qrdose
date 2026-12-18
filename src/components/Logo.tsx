@@ -6,7 +6,7 @@ import Image from "next/image";
  * cards or section headers — so the page isn't littered with links home.
  */
 export function LogoMark({
-  className = "h-12 w-auto",
+  className = "h-10 w-auto",
   priority = false,
 }: {
   className?: string;
@@ -14,10 +14,10 @@ export function LogoMark({
 }) {
   return (
     <Image
-      src="/qrdose-logo.svg"
-      alt="QRdose"
-      width={140}
-      height={60}
+      src="/brand/qrdose.svg"
+      alt="QRDose"
+      width={469}
+      height={120}
       priority={priority}
       className={className}
     />
@@ -26,7 +26,7 @@ export function LogoMark({
 
 export function Logo({
   className = "",
-  markClassName = "h-12 w-auto",
+  markClassName = "h-10 w-auto",
 }: {
   className?: string;
   markClassName?: string;

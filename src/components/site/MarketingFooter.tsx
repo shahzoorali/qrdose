@@ -8,7 +8,7 @@ export function MarketingFooter() {
         <div className="footer-identity">
           <Link href="/" aria-label="QRDose home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/site/q-form-open-light.svg" alt="QRDose" />
+            <img src="/brand/qrdose-white.svg" alt="QRDose" />
           </Link>
         </div>
         {footerGroups.map((group) => (
