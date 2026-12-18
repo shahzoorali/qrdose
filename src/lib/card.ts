@@ -1,10 +1,14 @@
 import { createCanvas, loadImage, GlobalFonts, type SKRSContext2D } from "@napi-rs/canvas";
 import { PDFDocument } from "pdf-lib";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { qrDataUrl } from "./qrcode";
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from "./env";
 
-const LOGO_PATH = path.join(process.cwd(), "public", "qrdose-logo.svg");
+const LOGO_PATH = path.join(process.cwd(), "public", "brand", "qrdose.svg");
+// The logo SVG has only a viewBox; give it a print-size raster so it stays sharp at 300dpi.
+const LOGO_RASTER_WIDTH = 1876;
+const LOGO_RASTER_HEIGHT = 480;
 
 /**
  * A minimal production image (e.g. node:20-alpine, what this app ships in)
@@ -34,7 +38,6 @@ const CARD_H_IN = 3.375;
 const W = Math.round(CARD_W_IN * DPI); // 637px
 const H = Math.round(CARD_H_IN * DPI); // 1012px
 
-// Matches public/qrdose-logo.svg exactly (capsule halves + wordmark fill).
 const BRAND_BLUE = "#1B5288"; // id text, dividers
 const BRAND_TEAL = "#3FB27F"; // border, teal copy
 const DIVIDER = "#1B5288";
@@ -137,15 +140,21 @@ async function renderCardPng(cardId: string): Promise<Buffer> {
   const pad = BORDER + 0.09 * DPI;
   const contentW = W - pad * 2;
 
-  // ── Logo (capsule + real QR + wordmark, as one asset) ────────────
-  const logoImg = await loadImage(LOGO_PATH);
+  // ── Logo ─────────────────────────────────────────────────────────
+  const logoSvg = (await readFile(LOGO_PATH, "utf8")).replace(
+    "<svg ",
+    `<svg width="${LOGO_RASTER_WIDTH}" height="${LOGO_RASTER_HEIGHT}" `,
+  );
+  const logoImg = await loadImage(Buffer.from(logoSvg));
   const logoW = contentW * 0.86;
   const logoH = logoW * (logoImg.height / logoImg.width);
-  const logoY = BORDER + 0.08 * DPI;
-  ctx.drawImage(logoImg, cx - logoW / 2, logoY, logoW, logoH);
+  // Keep the slot the original, taller logo used so the rest of the card doesn't move.
+  const logoSlotH = logoW * (3 / 7);
+  const logoSlotY = BORDER + 0.08 * DPI;
+  ctx.drawImage(logoImg, cx - logoW / 2, logoSlotY + (logoSlotH - logoH) / 2, logoW, logoH);
 
   // ── Subtitle ─────────────────────────────────────────────────────
-  let y = logoY + logoH + 0.09 * DPI;
+  let y = logoSlotY + logoSlotH + 0.09 * DPI;
   ctx.fillStyle = BRAND_TEAL;
   ctx.font = fitFont(
     ctx,
